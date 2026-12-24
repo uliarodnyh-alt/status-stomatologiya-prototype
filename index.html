@@ -845,5 +845,12 @@ a,button,summary,.card,.doc,select,input{transition:color .16s,background-color 
  .top a:hover,footer a:hover{color:#fff;background:#4E387E;box-shadow:0 0 0 4px #4E387E;border-radius:2px;text-decoration:none}
 }
 </style>
+<style id="about-ph">.aboutph{margin:0 0 28px}:has(>*>.aboutph){align-items:start!important}.aboutph img{width:100%;max-width:760px;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}</style>
+<script>
+/* фото клиники в блоке «О клинике» */
+(function(){function run(){document.querySelectorAll('main h1,main h2').forEach(function(h){if(h.textContent.trim()!=='О клинике')return;var p=h.parentElement;if(p.querySelector('.aboutph'))return;
+ var f=document.createElement('figure');f.className='aboutph';f.innerHTML='<img src="about.jpg" width="650" height="488" alt="Стойка администратора в клинике «Статус Стоматология»">';h.after(f)})}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();
+</script>
 </body>
 </html>
