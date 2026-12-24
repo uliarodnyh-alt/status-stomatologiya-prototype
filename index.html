@@ -852,5 +852,36 @@ a,button,summary,.card,.doc,select,input{transition:color .16s,background-color 
  var f=document.createElement('figure');f.className='aboutph';f.innerHTML='<img src="about.jpg" width="650" height="488" alt="Стойка администратора в клинике «Статус Стоматология»">';h.after(f)})}
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();
 </script>
+<style id="imgs">
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 40px}
+.tiles a{text-decoration:none;color:var(--text);font-weight:600}
+.tiles img,.pagepic img,.visit img{height:auto;width:100%;border-radius:var(--r);object-fit:cover}
+.tiles img{aspect-ratio:4/3;margin-bottom:12px}
+.pagepic,.visit{margin:32px 0 40px}.pagepic img{max-width:760px;aspect-ratio:16/10}
+.visit img{aspect-ratio:21/9;object-position:center 35%}
+.final{display:grid;grid-template-columns:1.1fr 1fr;gap:max(32px,4.17vw);align-items:center}
+.final img{height:auto;width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover}
+.final p{margin:0 0 28px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr;gap:14px}.final{grid-template-columns:1fr}.visit img{aspect-ratio:4/3}}
+</style>
+<script>
+/* изображения: иллюстрации в цветах клиники */
+(function(){
+var T=[['implantologiya','i-implant','Имплантация'],['ortodontiya','i-ortho','Ортодонтия'],['terapevticheskaya-stomatologiya','i-therapy','Терапия'],['diagnostika','i-diag','Диагностика']];
+var A={implant:'Модель зубного имплантата с коронкой',ortho:'Прозрачная капа в руке',therapy:'Стоматологические инструменты на светлой ткани',diag:'Модель зуба и стоматологическое зеркало'};
+var G={'gigiena-i-profilaktika':'i-therapy'};T.forEach(function(t){G[t[0]]=t[1]});
+function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e}
+function img(n,alt){return '<img src="'+n+'.jpg" width="1200" height="900" loading="lazy" alt="'+alt+'">'}
+function head(t){return [].find.call(document.querySelectorAll('main h2'),function(h){return h.textContent.trim()===t})}
+function run(){var main=document.querySelector('main');if(!main)return;
+ var id=(location.hash.match(/^#\/service\/([\w-]+)/)||[])[1],h1=main.querySelector('h1');
+ if(id&&G[id]&&h1&&!main.querySelector('.pagepic'))h1.after(el('figure','pagepic',img(G[id],A[G[id].slice(2)])));
+ if(!main.querySelector('.hero'))return;
+ var d=head('Направления');if(d&&!main.querySelector('.tiles'))d.after(el('div','tiles',T.map(function(t){return '<a href="#/service/'+t[0]+'">'+img(t[1],A[t[1].slice(2)])+t[2]+'</a>'}).join('')));
+ var st=head('С чего вам удобнее начать?');if(st&&!main.querySelector('.visit'))st.after(el('figure','visit',img('i-visit','Врач показывает пациенту модель зуба')));
+ if(!main.querySelector('.final')){var sec=el('section','blk alt','<div class="wrap final"><div><h2>Запись на приём</h2><p>Позвоните нам: ежедневно с 08:00 до 21:00.</p><a class="btn" href="tel:+74732254606">+7 (473) 225-46-06</a></div>'+img('i-smile','Улыбающаяся женщина')+'</div>');main.appendChild(sec)}
+}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();
+</script>
 </body>
 </html>
