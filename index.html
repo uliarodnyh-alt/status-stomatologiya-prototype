@@ -784,5 +784,14 @@ function run(){document.querySelectorAll('main').forEach(function(r){mark(r,/200
  document.querySelectorAll('main h1').forEach(function(r){if(!r.querySelector('.smile-s')){mark(r,/С(?=томатологи)/i,1);var a=r.querySelectorAll('.smile');a.forEach(function(x){if(/^с$/i.test(x.textContent))x.classList.add('smile-s')})}})}
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
 </script>
+<style id="dir-air">
+a.card[href^="#/service/"]{padding:32px 28px;gap:12px}
+a.card[href^="#/service/"] h3{font-size:max(17px,1.11111vw);font-weight:600;line-height:1.35}
+a.card[href^="#/service/"] p{line-height:1.6}
+a.card[href^="#/service/"] .pict{width:56px;height:56px;margin-bottom:12px}
+a.card[href^="#/service/"] .more{padding-top:16px}
+.grid:has(>a.card[href^="#/service/"]){gap:24px}
+@media(max-width:600px){a.card[href^="#/service/"]{padding:24px 20px}.grid:has(>a.card[href^="#/service/"]){gap:16px}}
+</style>
 </body>
 </html>
