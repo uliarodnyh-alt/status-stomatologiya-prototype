@@ -830,5 +830,20 @@ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});r
 </script>
 <style id="doc-title">h1.violet,h1.violet .lt{color:#4E387E}</style>
 <script>(function(){function run(){var h=document.querySelector('main h1');if(h&&h.textContent.trim()==='Врачи')h.classList.add('violet')}new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();</script>
+<style id="hover-violet">
+a,button,summary,.card,.doc,select,input{transition:color .16s,background-color .16s,border-color .16s,box-shadow .16s}
+@media(hover:hover){
+ a:hover,summary:hover,.crumbs a:hover,#nav a:hover{color:#4E387E}
+ #nav a:hover{border-bottom-color:#4E387E}
+ a.card:hover,a.card.link:hover,a.doc:hover,.qnav button:hover{border-color:#4E387E;box-shadow:0 8px 24px rgba(78,56,126,.18)}
+ a.card:hover h3,a.card:hover .more,a.doc:hover b,.qnav button:hover b,summary:hover{color:#4E387E}
+ details:hover,.sit button:hover,input[type=search]:hover,select:hover{border-color:#4E387E}
+ .logo:hover{filter:drop-shadow(0 2px 6px rgba(78,56,126,.35))}
+ .btn:hover,.fact.fph a:hover,.callbar:hover{background:#3E2D66;border-color:#3E2D66;color:#fff;box-shadow:0 8px 20px rgba(78,56,126,.3)}
+ .btn.line:hover,.burger:hover{background:#4E387E;border-color:#4E387E;color:#fff}
+ /* на тауповом фоне фиолетовый текст не читается, поэтому подсвечивается подложка */
+ .top a:hover,footer a:hover{color:#fff;background:#4E387E;box-shadow:0 0 0 4px #4E387E;border-radius:2px;text-decoration:none}
+}
+</style>
 </body>
 </html>
