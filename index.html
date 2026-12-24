@@ -723,5 +723,31 @@ function upd(){
 }
 render();
 </script>
+<style id="type-iortho">
+/* Типографика по схеме iorthocenter.ru: макет 1440 px, размеры растут вместе с окном */
+body{font-size:max(14px,.97222vw);line-height:1.39;font-weight:400}
+h1{font-size:max(28px,2.77778vw);font-weight:600;line-height:1.2;letter-spacing:0}
+h2,.fold>summary{font-size:max(26px,2.77778vw);font-weight:500;line-height:1;letter-spacing:0}
+h2{line-height:1.1}
+h1 .lt,h2 .lt{font-weight:200}
+h3,.qnav b{font-size:max(18px,1.52778vw);font-weight:600;line-height:1.2}
+.lead{font-size:max(16px,1.11111vw)}
+nav a,#nav a,.top,footer,.card p,.doc span,.note,.pc td,.pc th,.crumbs{font-size:max(14px,.97222vw);font-weight:400}
+nav a,#nav a,.top a,footer a,summary{font-weight:500}
+nav a[aria-current="page"]{font-weight:600}
+.btn,.callbar,.burger,.fact.fph a{font-size:max(14px,.97222vw);font-weight:700}
+input[type=search],select{font-weight:300;font-size:max(14px,.97222vw)}
+.fact b,.since,.entry .num,.pc small,.tag{font-size:max(12px,.69444vw);font-weight:500;line-height:1.2}
+.pc td.p{font-weight:600}
+@media(max-width:600px){.hero h1{font-size:32px}input[type=search],select{font-size:16px}}
+</style>
+<script>
+/* Вторая часть заголовка тонким начертанием */
+(function(){function run(){document.querySelectorAll('h1,h2').forEach(function(h){
+ if(h.children.length||h.closest('.profile,.notes'))return;var w=h.textContent.trim().split(/\s+/),a=[];
+ while(w.length&&a.join(' ').length<8)a.push(w.shift());if(!w.length)return;
+ h.textContent=a.join(' ')+' ';var x=document.createElement('span');x.className='lt';x.textContent=w.join(' ').replace(/(^| )(в|с|к|и|о|на) /g,'$1$2\u00a0');h.appendChild(x);});}
+ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
+</script>
 </body>
 </html>
