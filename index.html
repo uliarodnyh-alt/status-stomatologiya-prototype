@@ -812,5 +812,21 @@ h2::after{margin-top:18px}
 .entry .more{padding-top:20px}
 @media(max-width:600px){section.blk,.hero{padding:56px 0}.hero h1{line-height:1.6}.entry{padding:24px 20px}}
 </style>
+<style id="hall">
+@media(min-width:901px){
+ .hero .has-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:max(40px,4.17vw);align-items:center}
+ .has-photo .facts{grid-column:1/-1}
+}
+.hallph{margin:0}.hallph img{width:100%;height:auto;aspect-ratio:1118/690;object-fit:cover;border-radius:var(--r)}
+@media(max-width:900px){.hallph{margin-top:40px}}
+</style>
+<script>
+/* фото холла на первом экране */
+(function(){function run(){var f=document.querySelector('.hero .facts'),w=f&&f.parentElement;if(!f||w.querySelector('.hallph'))return;
+ var t=document.createElement('div');while(w.firstChild!==f)t.appendChild(w.firstChild);
+ var p=document.createElement('figure');p.className='hallph';p.innerHTML='<img src="hall.jpg" width="1118" height="690" alt="Холл клиники «Статус Стоматология»: стойка администратора и кресла">';
+ w.classList.add('has-photo');w.insertBefore(t,f);w.insertBefore(p,f)}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
+</script>
 </body>
 </html>
