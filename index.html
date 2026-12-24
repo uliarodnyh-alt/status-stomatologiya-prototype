@@ -775,5 +775,14 @@ function run(){
 }
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
 </script>
+<script>
+/* дуга под «2002» и под «С» в названии */
+(function(){function mark(root,re,len){var w=document.createTreeWalker(root,4),n,list=[];while(n=w.nextNode())list.push(n);
+ list.forEach(function(t){if(t.parentElement.closest('.smile,.since,.logo,.crumbs,.notes,svg,script,option'))return;var m=re.exec(t.data);if(!m)return;
+ var y=t.splitText(m.index);y.splitText(len);var sp=document.createElement('span');sp.className='smile';y.replaceWith(sp);sp.appendChild(y)})}
+function run(){document.querySelectorAll('main').forEach(function(r){mark(r,/2002/,4)});
+ document.querySelectorAll('main h1').forEach(function(r){if(!r.querySelector('.smile-s')){mark(r,/С(?=томатологи)/i,1);var a=r.querySelectorAll('.smile');a.forEach(function(x){if(/^с$/i.test(x.textContent))x.classList.add('smile-s')})}})}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
+</script>
 </body>
 </html>
