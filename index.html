@@ -911,5 +911,6 @@ nav a,#nav a{min-height:44px;box-sizing:border-box}
 <script>/* ссылки на документы клиники */(function(){function run(){document.querySelectorAll('main details').forEach(function(d){var h=d.querySelector('summary'),b=d.querySelector('.in')||d;if(!h||h.textContent.trim()!=='Документы'||d.querySelector('.docs'))return;var p=document.createElement('p');p.className='docs';var B='https://www.stomstatus.ru/';
 p.innerHTML=[['wp-content/uploads/2020/04/licence.pdf','Лицензия на медицинскую деятельность'],['yuridicheskaya-informatsiya','Юридическая информация'],['privacy','Политика конфиденциальности']].map(function(x){return '<a class="tl" href="'+B+x[0]+'" target="_blank" rel="noopener">'+x[1]+' ↗</a>'}).join('<br>');b.appendChild(p)})}
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();</script>
+<style>main a:not(.card):not(.btn):not(.doc):not(.tl):not(.tiles a){padding-block:12px}main a.tl,.tl{display:inline-flex!important;align-items:center;min-height:44px}</style>
 </body>
 </html>
